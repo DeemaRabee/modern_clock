@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"  dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+
+    <title>Modern Clock - Jordan Time</title>
+</head>
+<body>
+    <div>
+
+        <header>
+            <h1>Modern Clock</h1>
+        </header>
+
+        <div class="clock-container">
+
+           <!--Analog Clock-->
+        <div class="clock-wrapper">
+            
+            <div class="analog-clock">
+                <div class="clock-face" id="clockFace">
+                    <div class="center-glow"></div>
+                    <div class="hand hour-hand" id="hourHand"></div>
+                    <div class="hand minute-hand" id="minuteHand"></div>
+                    <div class="hand second-hand" id="secondHand"></div>
+                </div>
+            </div>
+            <h2 class="clock-title">Analog Display</h2>
+        </div>
+
+        <!--Digital Clock-->
+        <div class="clock-wrapper">
+            
+            <div class="digital-clock">
+                <div class="greeting" id="greeting">Loading...</div>
+                <div class="time-display">
+                
+                    <span class="time-digit" id="hours">00</span> 
+                    <span class="time-colon">:</span> 
+                    <span class="time-digit" id="minutes">00</span>
+                    <span class="time-colon">:</span>
+                    <span class="time-digit" id="seconds">00</span>  
+                    <span class="time-period" id="period">PM</span>       
+                     </div>
+                     <div class="date-display" id="date">Loading...</div>
+                     <div class="time-zone">🌍 Jordan Time (GMT+3)</div>
+            </div>
+            <h2 class="clock-title">Digital Display</h2>
+        </div>
+
+        </div>
+             <button id="soundButton">🔊 On</button>
+             <button id="themeToggle">🌙 Dark Mode</button>
+    </div>
+</body>
+</html>

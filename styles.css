@@ -1,0 +1,297 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family:'Arial', sans-serif;
+     background: linear-gradient(135deg, hsl(300, 31%, 95%), hsl(208, 14%, 88%));
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: hsl(220, 25%, 20%);
+}
+.container {
+    max-width: 1200px;
+    width: 100%;
+}
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+h1 {
+    font-size: 3rem;
+    font-weight: 600;
+  background: linear-gradient(90deg, hsl(220, 80%, 50%), hsl(300, 33%, 67%), hsl(220, 80%, 50%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.7rem;
+}
+.clock-container {
+    display: flex;                 
+    justify-content: center;       
+    align-items: center;           
+    gap: 14rem;                     
+    flex-wrap: wrap;              
+     margin-top: 4.5rem;   
+}
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    padding: 0.2rem 0.4rem;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, hsl(200, 80%, 50%), hsl(315, 50%, 47%));
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: all 0.2s ease-in-out;
+    margin-top: 2rem;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+#themeToggle {
+    margin-left: 1rem;
+}
+
+.clock-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; 
+    gap: 1.5rem;
+    min-height: 420px; 
+}
+
+.clock-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: hsl(221, 22%, 31%);
+    
+}
+.analog-clock {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    backdrop-filter: blur(40px);
+    margin-top: 1.2rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: linear-gradient(180deg, 
+    hsla(200, 100%, 65%, 0.15) 0%,   
+    hsla(45, 100%, 60%, 0.15) 35%,   
+    hsla(324, 15%, 94%, 0.808) 70%    
+);
+box-shadow: 0 0 30px hsla(200, 78%, 57%, 0.404), 
+            0 4px 25px hsla(200, 24%, 39%, 0.2);
+animation: fadeIn 0.7s ease-out;
+
+}
+.clock-face {
+    position: absolute;
+    inset: 16px;
+    border-radius: 50%;
+    backdrop-filter: blur(30px);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    background: linear-gradient(180deg, 
+        hsla(200, 100%, 65%, 0.3) 0%, 
+        hsla(45, 100%, 60%, 0.3) 35%, 
+        hsla(330, 100%, 70%, 0.3) 100%);
+    box-shadow: inset 0 4px 30px rgba(255, 255, 255, 0.15), 
+                0 4px 20px rgba(0, 0, 0, 0.3);
+}
+.marker {
+  position: absolute;
+  top: 43.5%;
+  left: 49%;
+  width: 6px;
+  height: 12px;
+  background: white;
+  border-radius: 5px;
+  transform-origin: center bottom;
+  opacity: 0.9;
+}
+
+.main-marker {
+  height: 22px;
+  width: 9px;
+  opacity: 1;
+}
+
+.center-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, hsl(200, 100%, 65%), hsl(45, 100%, 60%));
+    box-shadow: 0 0 25px hsl(200, 100%, 65%), 0 0 50px hsl(45, 100%, 60%);
+    z-index: 20;
+    animation: pulse 2s ease-in-out infinite;
+}
+.hand {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    border-radius: 999px;
+    transform-origin: center bottom;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+}
+.hour-hand {
+    width: 10px;
+    height: 80px;
+    background: linear-gradient(to top, hsl(330, 92%, 64%), hsl(330, 100%, 70%));
+    box-shadow: 0 0 20px hsl(330, 100%, 70%), 0 0 40px hsla(330, 100%, 70%, 0.5);
+    transform: translateX(-50%);
+}
+.minute-hand {
+    width: 7px;
+    height: 100px;
+    background: linear-gradient(to top, hsl(45, 100%, 60%), hsl(76, 100%, 70%));
+    box-shadow: 0 0 20px hsl(45, 100%, 60%), 0 0 40px hsla(45, 100%, 60%, 0.5);
+    transform: translateX(-50%);
+}
+
+.second-hand {
+    width: 4px;
+    height: 110px;
+    background: linear-gradient(to top, hsl(200, 100%, 65%), hsl(200, 100%, 75%));
+    box-shadow: 0 0 20px hsl(200, 100%, 65%), 0 0 40px hsla(200, 100%, 65%, 0.5);
+    transform: translateX(-50%);
+    transition: transform 0.1s linear;
+}
+
+.digital-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    width: 320px; 
+    padding: 1.5rem;
+    margin-top: 1rem;
+     
+   
+}
+
+.greeting {
+    font-size: 1.3rem; 
+    font-weight: 300;
+    color: hsl(0, 1%, 28%);
+    text-shadow: 0 1px 2px rgba(65, 64, 64, 0.1);
+}
+
+.time-display {
+    display: flex;
+    align-items: center;
+    font-size: 4.5rem; 
+    font-weight: 600;
+    background: linear-gradient(90deg, hsl(200, 90%, 65%), hsl(332, 90%, 70%)); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    gap: 0.5rem;
+}
+
+.time-period {
+    font-size: 2rem; 
+    color: hsl(220, 70%, 55%); 
+}
+
+
+.time-digit {
+    min-width: 80px; 
+    text-align: center;
+    background: hsla(0, 7%, 78%, 0.151);
+    border-radius: 10px;
+    padding: 0.3rem 0;
+    box-shadow: 0 2px 5px rgba(3, 3, 3, 0.05) inset;
+}
+
+.time-colon {
+    margin: 0 0.5rem;
+}
+
+.date-display {
+    font-size: 1.33rem; 
+    color: hsl(0, 1%, 28%);
+    font-weight: 500;
+}
+
+.time-zone {
+    font-size: 0.8rem; 
+    color: hsl(220, 25%, 40%);
+    font-weight: 400;
+    margin-top: 1rem; 
+}
+
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 0.6;
+    }
+}
+
+body.dark {
+    background: hsl(210, 30%, 20%);
+    color: hsl(0, 0%, 90%); 
+}
+
+body.dark .analog-clock {
+    background: linear-gradient(180deg, hsla(211, 15%, 66%, 0.3), hsla(329, 12%, 49%, 0.3));
+    border: 2px solid rgba(223, 215, 223, 0.2);
+}
+
+body.dark .time-display {
+    background: linear-gradient(70deg, hsl(207, 94%, 55%), hsl(332, 73%, 47%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+}
+
+body.dark .greeting,
+body.dark .date-display,
+body.dark .clock-title,
+body.dark .time-zone {
+    color: #fff;
+}
+
+body.dark .time-digit{
+    background: hsla(240, 5%, 92%, 0.041);
+}
+
+
+
+
